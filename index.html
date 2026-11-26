@@ -1,1815 +1,601 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Alerta Segurança — Sistemas de Segurança Eletrônica</title>
-  <meta name="description" content="Alerta Segurança — soluções profissionais em CFTV, alarmes, controle de acesso e portaria autônoma. Segurança eletrônica com excelência técnica em Florianópolis.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alerta Segurança</title>
+  <meta name="description" content="Alerta Segurança, Florianópolis/SC: instalação de CFTV, portaria autônoma, controle de acesso, alarmes e manutenção de segurança eletrônica para condomínios e residências.">
+  <!-- PENDENTE: domínio não informado. Trocar "www.alertasegurancafloripa.com.br" aqui, no JSON-LD, sitemap.xml e robots.txt -->
+  <link rel="canonical" href="https://www.alertasegurancafloripa.com.br/">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="index, follow">
-  <meta name="author" content="Alerta Sistemas de Segurança">
-  <meta name="theme-color" content="#0066CC">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://alertaseguranca.floripa.com.br/">
-  <meta property="og:title" content="Alerta Segurança — Sistemas de Segurança Eletrônica">
-  <meta property="og:description" content="Soluções profissionais em CFTV, alarmes, controle de acesso e portaria autônoma com excelência técnica em Florianópolis.">
-  <meta property="og:image" content="https://alertaseguranca.floripa.com.br/images/og-image.png">
-
-  <!-- Twitter Card -->
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Alerta Segurança">
+  <meta property="og:title" content="Alerta Segurança">
+  <meta property="og:description" content="Alerta Segurança, Florianópolis/SC: instalação de CFTV, portaria autônoma, controle de acesso, alarmes e manutenção de segurança eletrônica para condomínios e residências.">
+  <meta property="og:url" content="https://www.alertasegurancafloripa.com.br/">
+  <meta property="og:image" content="https://www.alertasegurancafloripa.com.br/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo da Alerta Segurança">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Alerta Segurança — Sistemas de Segurança Eletrônica">
-  <meta name="twitter:description" content="Soluções profissionais em segurança eletrônica com excelência técnica em Florianópolis.">
-  <meta name="twitter:image" content="https://alertaseguranca.floripa.com.br/images/og-image.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --verde:       #00A651;
-      --verde-dark:  #006B35;
-      --azul:        #0066CC;
-      --azul-dark:   #004B99;
-      --vermelho:    #E52B2B;
-      --branco:      #FFFFFF;
-      --cinza-bg:    #F8F9FA;
-      --cinza-txt:   #222222;
-      --preto:       #1A1A1A;
-      --sombra:      0 8px 32px rgba(0,0,0,0.10);
-      --sombra-lg:   0 16px 48px rgba(0,0,0,0.15);
-      --radius:      12px;
-      --ff-titulo:   'Poppins', sans-serif;
-      --ff-corpo:    'Inter', sans-serif;
-      --header-h:    76px;
-      --tr:          0.28s ease;
-    }
-
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
-    body {
-      font-family: var(--ff-corpo);
-      color: var(--preto);
-      background: var(--branco);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    img { max-width: 100%; display: block; }
-    a { text-decoration: none; color: inherit; }
-    h1, h2, h3, h4 { font-family: var(--ff-titulo); line-height: 1.2; font-weight: 700; }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ══════════════════════════════════════
-       HEADER
-    ══════════════════════════════════════ */
-    #header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--header-h);
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0, 102, 204, 0.10);
-      z-index: 1000;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      transition: box-shadow var(--tr);
-    }
-
-    #header.scrolled {
-      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
-    }
-
-    .header-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      transition: all var(--tr);
-    }
-
-    .logo img {
-      height: 48px;
-      width: auto;
-      display: block;
-    }
-
-    .logo:hover {
-      transform: scale(1.05);
-    }
-
-    nav { display: flex; gap: 2px; }
-    .nav-links {
-      list-style: none;
-      display: flex;
-      gap: 2px;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--preto);
-      font-size: 0.90rem;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 6px;
-      transition: all var(--tr);
-      font-family: var(--ff-titulo);
-    }
-
-    .nav-links a:hover {
-      color: var(--azul);
-      background: rgba(0, 102, 204, 0.08);
-    }
-
-    .nav-cta {
-      background: linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%) !important;
-      color: var(--branco) !important;
-      padding: 10px 20px !important;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 102, 204, 0.30);
-    }
-
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
-    }
-
-    .hamburger span {
-      width: 24px; height: 2px;
-      background: var(--preto);
-      border-radius: 2px;
-      transition: all var(--tr);
-    }
-
-    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.open span:nth-child(2) { opacity: 0; }
-    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    #navMenu {
-      position: fixed;
-      top: var(--header-h); left: 0; right: 0;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(12px);
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s ease;
-      border-bottom: 1px solid rgba(0, 102, 204, 0.10);
-      z-index: 999;
-    }
-
-    #navMenu.open { max-height: 420px; }
-    #navMenu ul { list-style: none; padding: 12px 24px 20px; }
-    #navMenu ul li a {
-      display: flex;
-      align-items: center;
-      min-height: 48px;
-      color: var(--preto);
-      font-size: 0.95rem;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(0,0,0,0.06);
-      transition: color var(--tr);
-    }
-
-    #navMenu ul li:last-child a { border-bottom: none; }
-    #navMenu ul li a:hover { color: var(--azul); }
-    #navMenu .mob-wpp {
-      background: linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%) !important;
-      color: var(--branco) !important;
-      padding: 12px 0 !important;
-      justify-content: center;
-      margin-top: 10px;
-      border-radius: 8px;
-      border-bottom: none !important;
-    }
-
-    /* ══════════════════════════════════════
-       HERO
-    ══════════════════════════════════════ */
-    #hero {
-      min-height: 100vh;
-      min-height: 100svh;
-      padding-top: var(--header-h);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(7,21,37,0.84) 0%, rgba(13,35,71,0.78) 55%, rgba(7,29,58,0.86) 100%),
-        url('images/bg-hero.jpg') center / cover no-repeat;
-    }
-
-    #hero::before {
-      content: '';
-      position: absolute;
-      top: -20%;
-      right: -10%;
-      width: min(600px, 70vw);
-      height: min(600px, 70vw);
-      background: radial-gradient(circle, rgba(0,166,81,0.14) 0%, transparent 65%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    #hero::after {
-      content: '';
-      position: absolute;
-      bottom: -20%;
-      left: -10%;
-      width: min(500px, 60vw);
-      height: min(500px, 60vw);
-      background: radial-gradient(circle, rgba(0,102,204,0.12) 0%, transparent 65%);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-      padding: 60px 0;
-    }
-
-    /* Pill badge acima do título */
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0,166,81,0.15);
-      border: 1px solid rgba(0,166,81,0.35);
-      color: #5de6a0;
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-family: var(--ff-titulo);
-      letter-spacing: 0.5px;
-      padding: 6px 14px;
-      border-radius: 20px;
-      margin-bottom: 20px;
-    }
-
-    .hero-content h1 {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      color: #ffffff;
-      margin-bottom: 16px;
-      letter-spacing: -0.5px;
-    }
-
-    .hero-content h1 span {
-      -webkit-text-fill-color: var(--vermelho);
-      color: var(--vermelho);
-    }
-
-    .hero-content h2 {
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-      color: rgba(255,255,255,0.68);
-      font-weight: 400;
-      margin-bottom: 32px;
-      line-height: 1.8;
-    }
-
-    .hero-features {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .hero-feature {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .hero-feature i {
-      font-size: 1.1rem;
-      color: var(--verde);
-      margin-top: 3px;
-      flex-shrink: 0;
-    }
-
-    .hero-feature p {
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.78);
-    }
-
-    /* Stats row */
-    .hero-stats {
-      display: flex;
-      gap: 0;
-      margin-bottom: 36px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .hero-stat {
-      flex: 1;
-      text-align: center;
-      padding: 14px 8px;
-      border-right: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .hero-stat:last-child { border-right: none; }
-
-    .hero-stat .stat-num {
-      display: block;
-      font-family: var(--ff-titulo);
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--verde), #4ab3ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .hero-stat .stat-lbl {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: rgba(255,255,255,0.45);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 32px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      font-family: var(--ff-titulo);
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: all var(--tr);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
-      color: var(--branco);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0,102,204,0.40);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: #ffffff;
-      border-color: rgba(255,255,255,0.35);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255,255,255,0.08);
-      border-color: rgba(255,255,255,0.70);
-    }
-
-    .hero-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-content {
-      padding: 0;
-    }
-
-    /* Grid de serviços (coluna direita) */
-    .hero-svc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      width: 100%;
-    }
-
-    .hero-svc-card {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 16px;
-      padding: 28px 22px;
-      transition: all var(--tr);
-    }
-
-    .hero-svc-card:hover {
-      background: rgba(0,166,81,0.12);
-      border-color: rgba(0,166,81,0.40);
-      transform: translateY(-4px);
-    }
-
-    .hero-svc-card .svc-icon {
-      font-size: 1.9rem;
-      margin-bottom: 14px;
-      color: var(--verde);
-    }
-
-    .hero-svc-card h4 {
-      font-family: var(--ff-titulo);
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .hero-svc-card p {
-      font-size: 0.76rem;
-      color: rgba(255,255,255,0.48);
-      line-height: 1.5;
-    }
-
-    /* ══════════════════════════════════════
-       SEÇÕES GERAIS
-    ══════════════════════════════════════ */
-    section {
-      padding: 100px 0;
-      position: relative;
-      isolation: isolate;
-    }
-
-    .sec-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .sec-tag {
-      display: inline-block;
-      background: rgba(229,43,43,0.10);
-      color: var(--vermelho);
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      font-family: var(--ff-titulo);
-    }
-
-    .sec-header h2 {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      color: var(--preto);
-      margin-bottom: 14px;
-    }
-
-    .sec-header h2 span { color: var(--azul); }
-
-    .sec-header p {
-      font-size: 1.05rem;
-      color: var(--cinza-txt);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* ══════════════════════════════════════
-       SOBRE
-    ══════════════════════════════════════ */
-    #sobre {
-      background: linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(0,102,204,0.08) 100%);
-    }
-
-    .sobre-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    #sobre .sec-header,
-    .sobre-content {
-      background: rgba(255, 255, 255, 0.30);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 16px;
-      padding: 32px;
-    }
-
-    #sobre .sec-header {
-      margin-bottom: 40px;
-    }
-
-    .sobre-content h3 {
-      font-size: 1.5rem;
-      color: var(--azul);
-      margin-bottom: 16px;
-    }
-
-    .sobre-content p {
-      font-size: 0.97rem;
-      color: var(--cinza-txt);
-      margin-bottom: 16px;
-      line-height: 1.8;
-    }
-
-    .sobre-items {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 32px;
-    }
-
-    .sobre-item {
-      background: var(--branco);
-      padding: 24px;
-      border-radius: 12px;
-      border: 1px solid rgba(0,102,204,0.15);
-      transition: all var(--tr);
-    }
-
-    .sobre-item:hover {
-      border-color: var(--verde);
-      box-shadow: 0 8px 24px rgba(0,166,81,0.12);
-      transform: translateY(-4px);
-    }
-
-    .sobre-item h4 {
-      font-size: 1.1rem;
-      color: var(--verde);
-      margin-bottom: 8px;
-    }
-
-    .sobre-item p {
-      font-size: 0.90rem;
-      margin-bottom: 0;
-    }
-
-    .sobre-visual {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 400px;
-      background: linear-gradient(135deg, rgba(0,166,81,0.07) 0%, rgba(0,102,204,0.07) 100%);
-      border: 1px solid rgba(0,102,204,0.12);
-      border-radius: 16px;
-    }
-
-    .sobre-logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-      padding: 48px 40px;
-    }
-
-    .sobre-logo-wrap img {
-      max-width: 260px;
-      width: 100%;
-      filter: drop-shadow(0 8px 24px rgba(0,102,204,0.15));
-    }
-
-    .sobre-logo-divider {
-      width: 48px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--vermelho), var(--azul));
-      border-radius: 2px;
-    }
-
-    .sobre-logo-tagline {
-      font-size: 0.80rem;
-      font-weight: 700;
-      font-family: var(--ff-titulo);
-      color: var(--azul);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      text-align: center;
-    }
-
-    /* ══════════════════════════════════════
-       SERVIÇOS
-    ══════════════════════════════════════ */
-    #servicos {
-      background: linear-gradient(135deg, rgba(255,255,255,0.93) 0%, rgba(255,255,255,0.88) 100%), url('images/bg-3.jpg') center / cover no-repeat;
-      background-attachment: scroll, fixed;
-    }
-
-    .servicos-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-
-    .servico-card {
-      background: var(--branco);
-      border: 1px solid rgba(0,102,204,0.15);
-      border-radius: 12px;
-      padding: 36px 28px;
-      transition: all var(--tr);
-      text-align: center;
-    }
-
-    .servico-card:hover {
-      border-color: var(--verde);
-      box-shadow: 0 12px 36px rgba(0,166,81,0.15);
-      transform: translateY(-8px);
-    }
-
-    .servico-icon {
-      font-size: 2.8rem;
-      color: var(--azul);
-      margin-bottom: 16px;
-    }
-
-    .servico-card h3 {
-      font-size: 1.2rem;
-      color: var(--preto);
-      margin-bottom: 12px;
-    }
-
-    .servico-card p {
-      font-size: 0.92rem;
-      color: var(--cinza-txt);
-      line-height: 1.75;
-    }
-
-    /* ══════════════════════════════════════
-       DEPOIMENTOS
-    ══════════════════════════════════════ */
-    #depoimentos {
-      background: linear-gradient(135deg, rgba(248,249,250,0.95) 0%, rgba(240,245,255,0.95) 100%), url('images/bg-4.jpg') center / cover no-repeat;
-      background-attachment: scroll, fixed;
-    }
-
-    .depoimentos-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-    }
-
-    .depoimento-card {
-      background: var(--branco);
-      border: 1px solid rgba(0,102,204,0.10);
-      border-radius: 16px;
-      padding: 36px 32px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      transition: all var(--tr);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .depoimento-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--vermelho), var(--azul));
-      border-radius: 16px 16px 0 0;
-    }
-
-    .depoimento-card:hover {
-      border-color: rgba(0,102,204,0.20);
-      box-shadow: 0 16px 48px rgba(0,102,204,0.10);
-      transform: translateY(-6px);
-    }
-
-    .depoimento-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .depoimento-quote-mark {
-      font-size: 5rem;
-      line-height: 0.7;
-      color: var(--azul);
-      opacity: 0.15;
-      font-family: Georgia, serif;
-      font-weight: 900;
-      user-select: none;
-    }
-
-    .depoimento-stars {
-      display: flex;
-      gap: 3px;
-      color: #f0a500;
-      font-size: 0.95rem;
-    }
-
-    .depoimento-text {
-      font-size: 1rem;
-      color: #444;
-      line-height: 1.8;
-      font-style: italic;
-      flex: 1;
-    }
-
-    .depoimento-author {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(0,0,0,0.06);
-    }
-
-    .depoimento-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--verde), var(--azul));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--ff-titulo);
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--branco);
-      flex-shrink: 0;
-    }
-
-    .depoimento-author-name {
-      font-family: var(--ff-titulo);
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--preto);
-      margin-bottom: 2px;
-    }
-
-    .depoimento-author-role {
-      font-size: 0.80rem;
-      color: #888;
-    }
-
-    /* ══════════════════════════════════════
-       CTA BANNER
-    ══════════════════════════════════════ */
-    #cta {
-      background: linear-gradient(135deg, #B01818 0%, var(--azul-dark) 100%);
-      padding: 80px 0;
-    }
-
-    .cta-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-    }
-
-    .cta-text h2 {
-      font-size: clamp(1.7rem, 3vw, 2.4rem);
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .cta-text h2 span {
-      color: rgba(255,255,255,0.70);
-    }
-
-    .cta-text p {
-      font-size: 1.05rem;
-      color: rgba(255,255,255,0.72);
-      max-width: 520px;
-    }
-
-    .cta-actions {
-      display: flex;
-      gap: 14px;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-    }
-
-    .btn-cta-wpp {
-      background: var(--verde);
-      color: #fff;
-      padding: 15px 32px;
-      border-radius: 8px;
-      font-family: var(--ff-titulo);
-      font-weight: 700;
-      font-size: 0.97rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all var(--tr);
-      border: 2px solid transparent;
-    }
-
-    .btn-cta-wpp:hover {
-      background: #00923f;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    }
-
-    .btn-cta-outline {
-      background: transparent;
-      color: #fff;
-      padding: 15px 32px;
-      border-radius: 8px;
-      font-family: var(--ff-titulo);
-      font-weight: 700;
-      font-size: 0.97rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: 2px solid rgba(255,255,255,0.45);
-      transition: all var(--tr);
-    }
-
-    .btn-cta-outline:hover {
-      background: rgba(255,255,255,0.10);
-      border-color: #fff;
-      transform: translateY(-3px);
-    }
-
-    @media (max-width: 768px) {
-      .cta-inner {
-        flex-direction: column;
-        text-align: center;
+  <meta name="twitter:title" content="Alerta Segurança">
+  <meta name="twitter:description" content="Segurança eletrônica para condomínios e residências em Florianópolis/SC.">
+  <meta name="twitter:image" content="https://www.alertasegurancafloripa.com.br/assets/og-image.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
+
+  <link rel="preload" href="assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-cameras.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <script>document.documentElement.classList.add('js','wa-esconde')</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://www.alertasegurancafloripa.com.br/#empresa",
+    "name": "Alerta Segurança",
+    "alternateName": "Alerta Sistemas de Segurança",
+    "slogan": "Padrão de excelência na segurança",
+    "description": "Segurança eletrônica para condomínios e residências em Florianópolis/SC: CFTV, manutenção condominial, portaria autônoma, controle de acesso, alarmes, modernização e diagnóstico técnico.",
+    "url": "https://www.alertasegurancafloripa.com.br/",
+    "logo": "https://www.alertasegurancafloripa.com.br/assets/logo-original.png",
+    "image": "https://www.alertasegurancafloripa.com.br/assets/og-image.jpg",
+    "email": "alertasistemassegurancafloripa@gmail.com",
+    "telephone": "+55 48 98452-7024",
+    "taxID": "19.595.828/0001-68",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Pedro Fernandes, 472",
+      "addressLocality": "Florianópolis",
+      "addressRegion": "SC",
+      "postalCode": "88047-624",
+      "addressCountry": "BR"
+    },
+    "areaServed": { "@type": "City", "name": "Florianópolis" },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }],
+    "sameAs": ["https://www.instagram.com/alertasegurancafloripa/"],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalação de sistemas de CFTV" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manutenção em segurança eletrônica condominial" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Portaria autônoma" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Controle de acesso" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistemas de alarme" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Atualização e modernização de sistemas" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnóstico técnico e melhorias" } }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quais serviços a Alerta Segurança oferece?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instalação de sistemas de CFTV, manutenção em segurança eletrônica condominial, portaria autônoma, controle de acesso, sistemas de alarme, atualização e modernização de sistemas, e diagnóstico técnico e melhorias."
       }
-      .cta-actions { justify-content: center; }
-    }
-
-    /* ══════════════════════════════════════
-       CONTATO (sem formulário)
-    ══════════════════════════════════════ */
-    #contato {
-      background: linear-gradient(135deg, rgba(0,75,153,0.88) 0%, rgba(0,107,53,0.88) 100%), url('images/bg-5.jpg') center / cover no-repeat;
-      background-attachment: scroll, fixed;
-      color: var(--branco);
-    }
-
-    #contato .sec-tag {
-      background: rgba(255,255,255,0.15);
-      color: var(--branco);
-    }
-
-    #contato .sec-header h2 {
-      color: var(--branco);
-    }
-
-    #contato .sec-header h2 span {
-      color: rgba(255,255,255,0.80);
-    }
-
-    #contato .sec-header p {
-      color: rgba(255,255,255,0.75);
-    }
-
-    .contato-cards {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 24px;
-      margin-bottom: 48px;
-    }
-
-    .contato-card { grid-column: span 2; }
-    .contato-card:nth-child(4) { grid-column: 2 / span 2; }
-    .contato-card:nth-child(5) { grid-column: 4 / span 2; }
-
-    .contato-card {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 14px;
-      padding: 28px 24px;
-      text-align: center;
-      transition: all var(--tr);
-      backdrop-filter: blur(8px);
-    }
-
-    .contato-card:hover {
-      background: rgba(255,255,255,0.14);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.20);
-    }
-
-    .contato-card-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      color: var(--branco);
-      margin: 0 auto 16px;
-    }
-
-    .contato-card h4 {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: rgba(255,255,255,0.70);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-
-    .contato-card p,
-    .contato-card a {
-      font-size: 0.95rem;
-      color: var(--branco);
-      font-weight: 600;
-      word-break: break-word;
-    }
-
-    .contato-card a:hover { opacity: 0.85; }
-
-    .contato-card--address p {
-      font-size: 0.88rem;
-      font-weight: 400;
-      color: rgba(255,255,255,0.85);
-      line-height: 1.6;
-    }
-
-    .contato-cta {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-wpp {
-      background: var(--verde);
-      color: var(--branco);
-      padding: 16px 36px;
-      border-radius: 10px;
-      font-family: var(--ff-titulo);
-      font-weight: 700;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all var(--tr);
-      border: 2px solid transparent;
-    }
-
-    .btn-wpp:hover {
-      background: #00923f;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0,166,81,0.40);
-    }
-
-    .btn-email {
-      background: transparent;
-      color: var(--branco);
-      padding: 16px 36px;
-      border-radius: 10px;
-      font-family: var(--ff-titulo);
-      font-weight: 700;
-      font-size: 1rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all var(--tr);
-      border: 2px solid rgba(255,255,255,0.50);
-    }
-
-    .btn-email:hover {
-      background: rgba(255,255,255,0.12);
-      border-color: var(--branco);
-      transform: translateY(-3px);
-    }
-
-    /* ══════════════════════════════════════
-       FOOTER
-    ══════════════════════════════════════ */
-    footer {
-      background: var(--preto);
-      color: var(--branco);
-      padding: 52px 0 28px;
-      border-top: 3px solid var(--vermelho);
-    }
-
-    .footer-inner {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 40px;
-      margin-bottom: 36px;
-    }
-
-    .footer-logo-link {
-      display: inline-flex;
-      margin-bottom: 16px;
-      transition: opacity var(--tr);
-    }
-
-    .footer-logo-link:hover { opacity: 0.85; }
-
-    .footer-logo-img {
-      height: 42px;
-      width: auto;
-    }
-
-    .footer-brand p {
-      font-size: 0.90rem;
-      color: rgba(255,255,255,0.60);
-      line-height: 1.75;
-      max-width: 320px;
-    }
-
-    .footer-col h4 {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--verde);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
-    }
-
-    .footer-col ul {
-      list-style: none;
-    }
-
-    .footer-col li {
-      margin-bottom: 8px;
-    }
-
-    .footer-col a {
-      font-size: 0.90rem;
-      color: rgba(255,255,255,0.60);
-      transition: color var(--tr);
-    }
-
-    .footer-col a:hover {
-      color: var(--verde);
-    }
-
-    .footer-bar {
-      border-top: 1px solid rgba(255,255,255,0.10);
-      padding-top: 20px;
-      text-align: center;
-      font-size: 0.80rem;
-      color: rgba(255,255,255,0.40);
-    }
-
-    /* MonteSite badge */
-    .montesite-badge {
-      margin-top: 16px;
-      text-align: center;
-    }
-
-    .montesite-badge a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.35);
-      text-decoration: none;
-      transition: color var(--tr);
-      font-family: var(--ff-corpo);
-    }
-
-    .montesite-badge a:hover { color: rgba(255,255,255,0.65); }
-
-    .montesite-badge a::before {
-      content: '';
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      background: linear-gradient(135deg, var(--verde), var(--azul));
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-
-    /* ══════════════════════════════════════
-       WHATSAPP FLOAT
-    ══════════════════════════════════════ */
-    .wa-float {
-      position: fixed;
-      bottom: 28px; right: 28px;
-      z-index: 900;
-      width: 56px; height: 56px;
-      background: linear-gradient(135deg, var(--verde) 0%, var(--azul) 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 20px rgba(0,102,204,0.30);
-      transition: all var(--tr);
-    }
-
-    .wa-float:hover {
-      transform: scale(1.08);
-      box-shadow: 0 8px 28px rgba(0,102,204,0.40);
-    }
-
-    .wa-float i {
-      color: var(--branco);
-      font-size: 1.6rem;
-    }
-
-    /* ══════════════════════════════════════
-       REVEAL ON SCROLL
-    ══════════════════════════════════════ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-20px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal-left.visible { opacity: 1; transform: translateX(0); }
-
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(20px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal-right.visible { opacity: 1; transform: translateX(0); }
-
-    /* ══════════════════════════════════════
-       EFEITOS & ANIMAÇÕES
-    ══════════════════════════════════════ */
-
-
-    @keyframes waPulse {
-      0%   { box-shadow: 0 0 0 0   rgba(0,166,81,0.55), 0 4px 16px rgba(0,102,204,0.30); }
-      70%  { box-shadow: 0 0 0 14px rgba(0,166,81,0),   0 4px 16px rgba(0,102,204,0.30); }
-      100% { box-shadow: 0 0 0 0   rgba(0,166,81,0),    0 4px 16px rgba(0,102,204,0.30); }
-    }
-    .wa-float { animation: waPulse 2.2s ease-out infinite; }
-
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1);   opacity: 1; }
-      50%      { transform: scale(1.6); opacity: 0.5; }
-    }
-    .sec-tag::before {
-      content: '';
-      display: inline-block;
-      width: 6px; height: 6px;
-      background: var(--vermelho);
-      border-radius: 50%;
-      margin-right: 7px;
-      vertical-align: middle;
-      animation: dotPulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes iconBounce {
-      0%, 100% { transform: translateY(0); }
-      35%      { transform: translateY(-10px); }
-      65%      { transform: translateY(-4px); }
-    }
-    .servico-card:hover .servico-icon {
-      animation: iconBounce 0.55s ease;
-      color: var(--verde);
-    }
-
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-
-    @keyframes shimmer {
-      0%   { background-position: -200% center; }
-      100% { background-position:  200% center; }
-    }
-    .btn-primary {
-      background-size: 200% auto;
-      background-image: linear-gradient(135deg, var(--verde) 0%, var(--azul) 45%, var(--verde) 90%);
-      animation: shimmer 3s linear infinite;
-    }
-
-
-    /* ══════════════════════════════════════
-       RESPONSIVE
-    ══════════════════════════════════════ */
-
-    @media (min-width: 1600px) {
-      .container { max-width: 1400px; }
-      .hero-content h1 { font-size: 4rem; }
-      .hero-visual-box { max-width: 420px; }
-    }
-
-    @media (min-width: 1280px) and (max-width: 1599px) {
-      .hero-visual-box { max-width: 360px; }
-    }
-
-    @media (min-width: 1024px) and (max-width: 1279px) {
-      .hero-inner { gap: 40px; padding: 48px 0; }
-      .servicos-grid { gap: 20px; }
-      .sobre-grid { gap: 40px; }
-      .contato-cards { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    @media (max-width: 1023px) {
-      :root { --header-h: 68px; }
-
-      #hero, #sobre, #servicos, #depoimentos, #contato {
-        background-attachment: scroll, scroll !important;
+    },
+    {
+      "@type": "Question",
+      "name": "A Alerta atende condomínios e residências?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. As soluções são pensadas para residências e condomínios, e a atuação mais forte da empresa hoje é na manutenção condominial e na portaria autônoma."
       }
-
-      #sobre .sec-header,
-      .sobre-content {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+    },
+    {
+      "@type": "Question",
+      "name": "O que a portaria autônoma traz para o condomínio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Alerta faz a implantação e o suporte de soluções de portaria autônoma, que reduzem custos operacionais e aumentam o controle de acesso."
       }
-
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-
-      .hero-inner {
-        grid-template-columns: 1fr;
-        gap: 36px;
-        padding: 48px 0;
+    },
+    {
+      "@type": "Question",
+      "name": "Vocês fazem manutenção em sistemas que já estão instalados?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A manutenção em segurança eletrônica condominial inclui atendimento preventivo e corretivo para garantir o pleno funcionamento dos sistemas. Quando algo não vai bem, o diagnóstico técnico analisa o sistema existente com foco em corrigir falhas e aumentar o desempenho."
       }
-
-      .hero-btns { flex-wrap: wrap; gap: 12px; }
-
-      .sobre-grid { grid-template-columns: 1fr; gap: 28px; }
-      .sobre-items { grid-template-columns: 1fr 1fr; }
-      .sobre-visual { min-height: 200px; font-size: 4rem; }
-      #sobre .sec-header, .sobre-content { padding: 28px; }
-
-      .servicos-grid { grid-template-columns: repeat(2, 1fr); }
-
-      .depoimentos-grid { grid-template-columns: 1fr; }
-
-      .contato-cards { grid-template-columns: repeat(2, 1fr); }
-      .contato-card,
-      .contato-card:nth-child(4),
-      .contato-card:nth-child(5) { grid-column: span 1; }
-
-      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    },
+    {
+      "@type": "Question",
+      "name": "Meu sistema está antigo. Dá para modernizar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O serviço de atualização e modernização substitui equipamentos antigos por soluções mais eficientes e confiáveis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que diferencia a instalação da Alerta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O padrão técnico. A empresa foi estruturada para resolver um problema recorrente do setor, a baixa qualidade das instalações, entregando serviços bem executados, organizados e confiáveis, com foco em durabilidade e cuidado nos detalhes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Onde fica a Alerta e qual o horário de atendimento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Na Rua Pedro Fernandes, 472, Carianos, Florianópolis/SC. O atendimento é de segunda a sexta, das 8h às 18h."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como falo com a Alerta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pelo WhatsApp, pelo e-mail alertasistemassegurancafloripa@gmail.com ou pelo Instagram @alertasegurancafloripa."
+      }
     }
-
-    @media (max-width: 768px) {
-      :root { --header-h: 64px; }
-
-      section { padding: 64px 0; }
-
-      .sec-header { margin-bottom: 36px; }
-      .sec-header h2 { font-size: 1.8rem; }
-      .sec-header p { font-size: 1rem; }
-
-      .hero-inner { gap: 24px; padding: 40px 0; }
-      .hero-content h1 { font-size: 2.1rem; }
-      .hero-content h2 { font-size: 1rem; }
-
-      .hero-svc-grid { gap: 12px; }
-      .hero-svc-card { padding: 20px 16px; }
-      .hero-svc-card .svc-icon { font-size: 1.5rem; margin-bottom: 10px; }
-
-      .hero-btns { flex-direction: column; }
-      .hero-btns .btn { width: 100%; justify-content: center; }
-
-      .sobre-items { grid-template-columns: 1fr; }
-      .sobre-visual { min-height: 160px; font-size: 3.5rem; }
-      #sobre .sec-header, .sobre-content { padding: 20px; }
-
-      .servicos-grid { grid-template-columns: 1fr; }
-      .servico-card { padding: 28px 22px; }
-
-      .depoimento-card { padding: 28px 22px 22px; }
-
-      .contato-cards { grid-template-columns: 1fr; }
-      .contato-card,
-      .contato-card:nth-child(4),
-      .contato-card:nth-child(5) { grid-column: span 1; }
-
-      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
-    }
-
-    @media (max-width: 480px) {
-      :root { --header-h: 60px; }
-
-      .container { padding: 0 16px; }
-      section { padding: 52px 0; }
-
-      .sec-header h2 { font-size: 1.55rem; }
-      .sec-header p { font-size: 0.93rem; }
-
-      .hero-inner { padding: 32px 0; }
-      .hero-content h1 { font-size: 1.85rem; }
-      .hero-content h2 { font-size: 0.93rem; }
-      .hero-features { gap: 10px; }
-      .hero-feature p { font-size: 0.87rem; }
-
-      .hero-svc-grid { display: none; }
-
-      .hero-stats { flex-direction: row; }
-      .hero-stat .stat-num { font-size: 1.25rem; }
-
-      #sobre .sec-header, .sobre-content { padding: 16px; }
-      .sobre-item { padding: 18px; }
-
-      .servico-card { padding: 24px 16px; }
-
-      .depoimento-card { padding: 24px 18px 18px; }
-
-      .wa-float { bottom: 16px; right: 16px; width: 50px; height: 50px; }
-      .wa-float i { font-size: 1.4rem; }
-    }
-
-    @media (max-width: 360px) {
-      :root { --header-h: 56px; }
-
-      .container { padding: 0 12px; }
-      section { padding: 44px 0; }
-
-      .sec-header h2 { font-size: 1.4rem; }
-
-      .hero-inner { padding: 28px 0; }
-      .hero-content h1 { font-size: 1.6rem; }
-      .hero-content h2 { font-size: 0.88rem; }
-
-      #sobre .sec-header, .sobre-content { padding: 14px; }
-
-      .btn { padding: 12px 18px; font-size: 0.87rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal, .reveal-left, .reveal-right { transition: none; opacity: 1; transform: none; }
-    }
-  </style>
+  ]
+}
+  </script>
 </head>
 <body>
+  <!-- Ícones (traço único 1.75) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-cftv" viewBox="0 0 24 24"><path d="M3 7.5 15.5 4l1.6 5.7L4.6 13.2z"/><path d="m17.1 9.7 2.9-.8M8 12.2l1.2 4.3H4M4 14v5"/></symbol>
+      <symbol id="i-manut" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.3L4 17l3 3 5.4-5.4a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+      <symbol id="i-portaria" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h6M9 11h6"/><circle cx="12" cy="16" r="1.5"/></symbol>
+      <symbol id="i-acesso" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M7 14h4"/></symbol>
+      <symbol id="i-alarme" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-moderniza" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></symbol>
+      <symbol id="i-diag" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h1.5l1-2 1.5 4 1-2h1"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.85 6.03 6.6.82-4.86 4.55 1.25 6.54L12 17.3l-5.84 3.24 1.25-6.54L2.55 9.45l6.6-.82z"/></symbol>
+      <symbol id="i-aspas" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 19v-6.2C3 8 5.4 5 9.6 4l.9 2C8.2 6.8 7 8.4 6.9 10.6H10V19zm10.5 0v-6.2c0-4.8 2.4-7.8 6.6-8.8l.9 2c-2.3.8-3.5 2.4-3.6 4.6h3.1V19z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-drag" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.7 8.23 8.23 0 4.54-3.7 8.24-8.22 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+    </defs>
+  </svg>
 
-<!-- HEADER -->
-<header id="header" role="banner">
-  <div class="container header-inner">
-    <a href="#hero" class="logo" aria-label="Alerta Segurança — página inicial" title="Alerta Segurança">
-      <img src="images/logo.png" alt="Logo Alerta Segurança">
-    </a>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <nav role="navigation" aria-label="Menu principal">
-      <ul class="nav-links">
-        <li><a href="#hero">Início</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#depoimentos">Depoimentos</a></li>
-        <li><a href="#contato">Contato</a></li>
-        <li>
-          <a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer" class="nav-cta">
-            <i class="fab fa-whatsapp"></i> Fale conosco
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<!-- MENU MOBILE -->
-<nav id="navMenu" aria-label="Menu mobile" aria-hidden="true">
-  <ul>
-    <li><a href="#hero" onclick="closeMenu()">Início</a></li>
-    <li><a href="#sobre" onclick="closeMenu()">Sobre</a></li>
-    <li><a href="#servicos" onclick="closeMenu()">Serviços</a></li>
-    <li><a href="#depoimentos" onclick="closeMenu()">Depoimentos</a></li>
-    <li><a href="#contato" onclick="closeMenu()">Contato</a></li>
-    <li>
-      <a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer" class="mob-wpp" onclick="closeMenu()">
-        <i class="fab fa-whatsapp"></i> Falar no WhatsApp
+  <header class="topo" id="topo">
+    <div class="topo__in">
+      <a class="topo__logo" href="#inicio" aria-label="Alerta Segurança, voltar ao início">
+        <img src="assets/logo.webp" alt="Alerta Sistema de segurança" width="567" height="250">
       </a>
-    </li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section id="hero" aria-label="Apresentação">
-  <div class="container hero-inner">
-    <div class="hero-content reveal reveal-left">
-      <div class="hero-badge">
-        Referência em segurança eletrônica em Florianópolis
-      </div>
-
-      <h1><span>Alerta</span> Segurança</h1>
-      <h2>Padrão de excelência na segurança eletrônica para residências e condomínios em Florianópolis.</h2>
-
-      <div class="hero-features">
-        <div class="hero-feature">
-          <i class="fas fa-check-circle"></i>
-          <p>CFTV profissional com câmeras de alta qualidade</p>
-        </div>
-        <div class="hero-feature">
-          <i class="fas fa-check-circle"></i>
-          <p>Sistemas de alarme e controle de acesso integrados</p>
-        </div>
-        <div class="hero-feature">
-          <i class="fas fa-check-circle"></i>
-          <p>Manutenção condominial com atendimento preventivo e corretivo</p>
-        </div>
-        <div class="hero-feature">
-          <i class="fas fa-check-circle"></i>
-          <p>Portaria autônoma que reduz custos operacionais</p>
-        </div>
-      </div>
-
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="stat-num">500+</span>
-          <span class="stat-lbl">Instalações</span>
-        </div>
-        <div class="hero-stat">
-          <span class="stat-num">10+</span>
-          <span class="stat-lbl">Anos de exp.</span>
-        </div>
-        <div class="hero-stat">
-          <span class="stat-num">100%</span>
-          <span class="stat-lbl">Satisfação</span>
-        </div>
-      </div>
-
-      <div class="hero-btns">
-        <a href="#servicos" class="btn btn-primary">
-          <i class="fas fa-arrow-right"></i> Conheça os serviços
-        </a>
-        <a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          <i class="fab fa-whatsapp"></i> Solicitar orçamento
-        </a>
-      </div>
-    </div>
-
-    <div class="hero-visual reveal reveal-right">
-      <div class="hero-svc-grid">
-        <div class="hero-svc-card">
-          <div class="svc-icon"><i class="fas fa-video"></i></div>
-          <h4>CFTV</h4>
-          <p>Câmeras de alta qualidade e cobertura eficiente</p>
-        </div>
-        <div class="hero-svc-card">
-          <div class="svc-icon"><i class="fas fa-shield-alt"></i></div>
-          <h4>Alarmes</h4>
-          <p>Proteção perimetral com resposta rápida</p>
-        </div>
-        <div class="hero-svc-card">
-          <div class="svc-icon"><i class="fas fa-door-open"></i></div>
-          <h4>Controle de acesso</h4>
-          <p>Gestão segura de pessoas e veículos</p>
-        </div>
-        <div class="hero-svc-card">
-          <div class="svc-icon"><i class="fas fa-user-check"></i></div>
-          <h4>Portaria autônoma</h4>
-          <p>Redução de custos operacionais</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SOBRE -->
-<section id="sobre" aria-labelledby="sobre-titulo">
-  <div class="container">
-    <div class="sec-header reveal">
-      <span class="sec-tag">Quem somos</span>
-      <h2 id="sobre-titulo">Experiência e <span>excelência</span> em segurança</h2>
-      <p>Nascida da vivência no setor, a Alerta Segurança elevou o padrão de qualidade nas instalações de segurança eletrônica.</p>
-    </div>
-
-    <div class="sobre-grid">
-      <div class="sobre-content reveal reveal-left">
-        <h3>Nossa trajetória</h3>
-        <p>A Alerta Sistemas de Segurança nasceu da experiência acumulada ao longo dos anos no setor de segurança eletrônica. Com atuação prévia em distribuição, monitoramento e até internet via satélite, identificamos um problema recorrente: a baixa qualidade nas instalações e falta de padrão técnico.</p>
-        <p>Hoje, atuamos fortemente em manutenção condominial, com foco em segurança eletrônica e soluções de portaria autônoma, destacando-se pelo cuidado nos detalhes e padrão elevado de execução.</p>
-
-        <div class="sobre-items">
-          <div class="sobre-item reveal">
-            <h4><i class="fas fa-bullseye"></i> Missão</h4>
-            <p>Oferecer soluções com alto padrão de qualidade, garantindo sistemas confiáveis e duradouros.</p>
-          </div>
-          <div class="sobre-item reveal">
-            <h4><i class="fas fa-eye"></i> Visão</h4>
-            <p>Ser referência em segurança eletrônica, destacando-se pela excelência técnica e inovação.</p>
-          </div>
-          <div class="sobre-item reveal">
-            <h4><i class="fas fa-heart"></i> Valores</h4>
-            <p>Excelência técnica, confiabilidade, cuidado com detalhes e compromisso com o cliente.</p>
-          </div>
-          <div class="sobre-item reveal">
-            <h4><i class="fas fa-rocket"></i> Inovação</h4>
-            <p>Soluções práticas e eficientes que trazem real ganho de desempenho e redução de custos.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="sobre-visual reveal reveal-right">
-        <div class="sobre-logo-wrap">
-          <img src="images/logo.png" alt="Alerta Segurança">
-          <div class="sobre-logo-divider"></div>
-          <span class="sobre-logo-tagline">Florianópolis · Santa Catarina</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVIÇOS -->
-<section id="servicos" aria-labelledby="servicos-titulo">
-  <div class="container">
-    <div class="sec-header reveal">
-      <span class="sec-tag">O que oferecemos</span>
-      <h2 id="servicos-titulo">Soluções completas de <span>segurança</span></h2>
-      <p>Tecnologia integrada com instalação profissional e suporte técnico especializado.</p>
-    </div>
-
-    <div class="servicos-grid">
-      <div class="servico-card reveal">
-        <div class="servico-icon"><i class="fas fa-video"></i></div>
-        <h3>CFTV profissional</h3>
-        <p>Projetos completos com câmeras de alta qualidade, focados em cobertura eficiente e organização da infraestrutura.</p>
-      </div>
-
-      <div class="servico-card reveal">
-        <div class="servico-icon"><i class="fas fa-shield-alt"></i></div>
-        <h3>Sistemas de alarme</h3>
-        <p>Instalação e manutenção de alarmes para proteção perimetral e interna, com foco em resposta rápida e confiabilidade.</p>
-      </div>
-
-      <div class="servico-card reveal">
-        <div class="servico-icon"><i class="fas fa-door-open"></i></div>
-        <h3>Controle de acesso</h3>
-        <p>Instalação e configuração de sistemas para gestão segura de entrada e saída de pessoas e veículos.</p>
-      </div>
-
-      <div class="servico-card reveal">
-        <div class="servico-icon"><i class="fas fa-user-check"></i></div>
-        <h3>Portaria autônoma</h3>
-        <p>Implantação e suporte de soluções que reduzem custos operacionais e aumentam o controle de acesso.</p>
-      </div>
-
-      <div class="servico-card reveal">
-        <div class="servico-icon"><i class="fas fa-tools"></i></div>
-        <h3>Manutenção condominial</h3>
-        <p>Atendimento preventivo e corretivo para garantir o pleno funcionamento dos sistemas de segurança.</p>
-      </div>
-
-      <div class="servico-card reveal">
-        <div class="servico-icon"><i class="fas fa-sync-alt"></i></div>
-        <h3>Modernização de sistemas</h3>
-        <p>Substituição de equipamentos antigos por soluções mais eficientes e diagnóstico técnico com melhorias de desempenho.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DEPOIMENTOS -->
-<section id="depoimentos" aria-labelledby="depoimentos-titulo">
-  <div class="container">
-    <div class="sec-header reveal">
-      <span class="sec-tag">Casos de sucesso</span>
-      <h2 id="depoimentos-titulo">O que dizem nossos <span>clientes</span></h2>
-      <p>Resultados reais de clientes que confiam em nossas soluções.</p>
-    </div>
-
-    <div class="depoimentos-grid">
-      <div class="depoimento-card reveal">
-        <div class="depoimento-top">
-          <div class="depoimento-quote-mark">&ldquo;</div>
-          <div class="depoimento-stars">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-        </div>
-        <p class="depoimento-text">A Alerta Segurança instalou um sistema completo de CFTV e controle de acesso que superou nossas expectativas. Profissionalismo e qualidade em cada detalhe.</p>
-        <div class="depoimento-author">
-          <div class="depoimento-avatar">CM</div>
-          <div>
-            <div class="depoimento-author-name">Carlos Mendes</div>
-            <div class="depoimento-author-role">Síndico · Residencial Beira Mar</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="depoimento-card reveal">
-        <div class="depoimento-top">
-          <div class="depoimento-quote-mark">&ldquo;</div>
-          <div class="depoimento-stars">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-          </div>
-        </div>
-        <p class="depoimento-text">A manutenção condominial oferecida é ágil e confiável. Resolvem os problemas com eficiência e sempre com atendimento cortês. Excelente trabalho!</p>
-        <div class="depoimento-author">
-          <div class="depoimento-avatar">MS</div>
-          <div>
-            <div class="depoimento-author-name">Maria Santos</div>
-            <div class="depoimento-author-role">Administradora · Condomínio Solar</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section id="cta" aria-label="Chamada para ação">
-  <div class="container cta-inner reveal">
-    <div class="cta-text">
-      <h2>Pronto para proteger o que <span>importa?</span></h2>
-      <p>Entre em contato agora e receba um orçamento gratuito e sem compromisso. Nossa equipe está pronta para atender você.</p>
-    </div>
-    <div class="cta-actions">
-      <a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer" class="btn-cta-wpp">
-        <i class="fab fa-whatsapp"></i> Solicitar orçamento
-      </a>
-      <a href="#contato" class="btn-cta-outline">
-        <i class="fas fa-envelope"></i> Fale conosco
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- CONTATO -->
-<section id="contato" aria-labelledby="contato-titulo">
-  <div class="container">
-    <div class="sec-header reveal">
-      <span class="sec-tag">Fale conosco</span>
-      <h2 id="contato-titulo">Entre em <span>contato</span></h2>
-      <p>Solicite um orçamento ou tire suas dúvidas. Estamos prontos para ajudar.</p>
-    </div>
-
-    <div class="contato-cards reveal">
-      <div class="contato-card">
-        <div class="contato-card-icon"><i class="fab fa-whatsapp"></i></div>
-        <h4>WhatsApp</h4>
-        <p><a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer">(48) 96928-924</a></p>
-      </div>
-
-      <div class="contato-card">
-        <div class="contato-card-icon"><i class="fas fa-envelope"></i></div>
-        <h4>E-mail</h4>
-        <p><a href="mailto:alertasistemassegurancafloripa@gmail.com" style="font-size:0.82rem;">alertasistemassegurancafloripa@gmail.com</a></p>
-      </div>
-
-      <div class="contato-card">
-        <div class="contato-card-icon"><i class="fab fa-instagram"></i></div>
-        <h4>Instagram</h4>
-        <p><a href="https://www.instagram.com/alertasegurancafloripa/" target="_blank" rel="noopener noreferrer">@alertasegurancafloripa</a></p>
-      </div>
-
-      <div class="contato-card contato-card--address">
-        <div class="contato-card-icon"><i class="fas fa-map-marker-alt"></i></div>
-        <h4>Endereço</h4>
-        <p>Rua Pedro Fernandes, 472<br>Carianos, Florianópolis – SC<br>CEP 88047-624</p>
-      </div>
-
-      <div class="contato-card">
-        <div class="contato-card-icon"><i class="fas fa-clock"></i></div>
-        <h4>Horário</h4>
-        <p>Seg. a sex.: 8h às 18h</p>
-      </div>
-
-    </div>
-
-    <div class="contato-cta reveal">
-      <a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer" class="btn-wpp">
-        <i class="fab fa-whatsapp"></i> Falar pelo WhatsApp
-      </a>
-      <a href="mailto:alertasistemassegurancafloripa@gmail.com" class="btn-email">
-        <i class="fas fa-envelope"></i> Enviar e-mail
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer role="contentinfo">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a href="#hero" class="footer-logo-link" aria-label="Alerta Segurança — início">
-          <img src="images/logo.png" alt="Logo Alerta Segurança" class="footer-logo-img">
-        </a>
-        <p>Soluções em segurança eletrônica com excelência técnica, confiabilidade e inovação para residências e condomínios em Florianópolis.</p>
-      </div>
-
-      <div class="footer-col">
-        <h4>Navegação</h4>
-        <ul>
-          <li><a href="#hero">Início</a></li>
-          <li><a href="#sobre">Sobre</a></li>
+      <nav class="nav" aria-label="Principal">
+        <ul class="nav__lista">
           <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#condominios">Condomínios</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#valores">Valores</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>Contato</h4>
-        <ul>
-          <li><a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer">(48) 96928-924</a></li>
-          <li><a href="mailto:alertasistemassegurancafloripa@gmail.com">E-mail</a></li>
-          <li><a href="https://www.instagram.com/alertasegurancafloripa/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-        </ul>
-      </div>
+      </nav>
+      <!-- TODO confirmar WA: 5548984527024 veio do cadastro da Receita (2014), com o 9 acrescentado. Trocar em todo o arquivo com um único sed. -->
+      <a class="btn btn--red topo__cta" href="https://wa.me/5548984527024" target="_blank" rel="noopener">
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
+      </a>
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
     </div>
+  </header>
 
-    <div class="footer-bar">
-      © 2026 Alerta Sistemas de Segurança. Todos os direitos reservados.
-    </div>
-
-    <div class="montesite-badge">
-      <a href="https://montesite.com.br" target="_blank" rel="noopener noreferrer">
-        Desenvolvido por MonteSite
+  <div class="gaveta" id="gaveta" hidden>
+    <div class="gaveta__fundo" data-fechar></div>
+    <div class="gaveta__painel" role="dialog" aria-modal="true" aria-label="Menu">
+      <button class="gaveta__fechar" type="button" data-fechar aria-label="Fechar menu">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <ul>
+        <li><a href="#servicos" data-fechar>Serviços</a></li>
+        <li><a href="#condominios" data-fechar>Condomínios</a></li>
+        <li><a href="#trajetoria" data-fechar>Trajetória</a></li>
+        <li><a href="#valores" data-fechar>Valores</a></li>
+        <li><a href="#duvidas" data-fechar>Dúvidas</a></li>
+        <li><a href="#contato" data-fechar>Contato</a></li>
+      </ul>
+      <a class="btn btn--red" href="https://wa.me/5548984527024" target="_blank" rel="noopener"><!-- TODO confirmar WA -->
+        <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
       </a>
     </div>
   </div>
-</footer>
 
-<!-- WhatsApp Float -->
-<a href="https://wa.me/5548996928924" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Falar pelo WhatsApp">
-  <i class="fab fa-whatsapp"></i>
-</a>
+  <main id="conteudo">
+    <!-- HERO: editorial deslocado + feixe de cabos -->
+    <section class="hero" id="inicio" aria-labelledby="h1">
+      <div class="hero__grid">
+        <div class="hero__texto">
+          <h1 id="h1">Alerta Segurança</h1>
+          <h2 class="hero__slogan">Padrão de excelência na segurança</h2>
+          <p class="hero__sub">CFTV, portaria autônoma, controle de acesso e alarmes para condomínios e residências em Florianópolis, organizados do primeiro cabo ao acabamento.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--red btn--lg" href="https://wa.me/5548984527024?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Alerta%20Seguran%C3%A7a." target="_blank" rel="noopener"><!-- TODO confirmar WA -->
+              <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
+            </a>
+            <a class="btn btn--line btn--lg btn--seta" href="#servicos">Ver serviços<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <figure class="hero__foto">
+          <span class="mira" aria-hidden="true"></span>
+          <img src="assets/img/hero-cameras.webp" width="1600" height="1066" alt="Duas câmeras de segurança fixadas em parede, ligadas por eletroduto e caixa de passagem" fetchpriority="high">
+        </figure>
+      </div>
+      <svg class="feixe" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="feixe__cabo feixe__cabo--r" d="M0 14 H1000" pathLength="1"/>
+        <path class="feixe__cabo feixe__cabo--b" d="M0 30 H1000" pathLength="1"/>
+        <path class="feixe__cabo feixe__cabo--n" d="M0 46 H1000" pathLength="1"/>
+      </svg>
+    </section>
 
-<script>
-  const hamburger = document.getElementById('hamburger');
-  const navMenu = document.getElementById('navMenu');
+    <!-- PROBLEMA: campo vermelho + antes/depois -->
+    <section class="problema" id="padrao" aria-labelledby="h-problema">
+      <div class="wrap problema__grid">
+        <div class="problema__texto">
+          <h2 id="h-problema">Instalação malfeita derruba qualquer sistema</h2>
+          <p>A tecnologia evoluiu, mas ainda existe uma grande deficiência na qualidade das instalações, e isso impacta diretamente a confiabilidade dos sistemas.</p>
+          <p>A Alerta foi estruturada para resolver esse ponto: serviços bem executados, organizados e confiáveis, com foco em durabilidade.</p>
+        </div>
+        <figure class="comparar" data-comparar style="--pos:50%">
+          <div class="comparar__quadro">
+            <img class="comparar__img" src="assets/img/com-padrao.webp" width="1600" height="1066" alt="Cabos azuis organizados e alinhados, conectados de forma ordenada" loading="lazy">
+            <img class="comparar__img comparar__img--topo" src="assets/img/sem-padrao.webp?v=2" width="1600" height="1066" alt="Rack de rede com cabos embolados, soltos e sem organização" loading="lazy">
+            <span class="comparar__rot comparar__rot--a">Sem padrão</span>
+            <span class="comparar__rot comparar__rot--b">Com padrão</span>
+            <span class="comparar__linha" aria-hidden="true"><span class="comparar__alca"><svg class="ico" aria-hidden="true"><use href="#i-drag"/></svg></span></span>
+            <label class="sr" for="comparar-range">Comparar instalação sem padrão e com padrão</label>
+            <input class="comparar__range" id="comparar-range" type="range" min="0" max="100" value="50" step="1">
+          </div>
+          <figcaption>Imagens ilustrativas. Arraste para comparar.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-  hamburger.addEventListener('click', () => {
-    const open = navMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', open);
-    hamburger.setAttribute('aria-expanded', open);
-    navMenu.setAttribute('aria-hidden', !open);
-  });
+    <!-- SERVIÇOS: bento sem gap -->
+    <section class="servicos" id="servicos" aria-labelledby="h-servicos">
+      <div class="bg-fixo bg-fixo--servicos" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="sec-cab">
+          <h2 id="h-servicos">O que a Alerta instala e mantém</h2>
+          <p>Sete frentes de segurança eletrônica para condomínios e residências, sempre com o mesmo padrão de execução.</p>
+        </header>
+        <div class="bento">
+          <article class="cel cel--cftv cel--foto">
+            <img src="assets/img/cftv.webp" width="1200" height="797" alt="" loading="lazy">
+            <div class="cel__txt">
+              <svg class="ico ico--cel" aria-hidden="true"><use href="#i-cftv"/></svg>
+              <h3>Instalação de sistemas de CFTV</h3>
+              <p>Projetos completos com câmeras de alta qualidade, focados em cobertura eficiente e organização da infraestrutura.</p>
+            </div>
+          </article>
+          <article class="cel cel--portaria cel--azul">
+            <div class="cel__txt">
+              <svg class="ico ico--cel" aria-hidden="true"><use href="#i-portaria"/></svg>
+              <h3>Portaria autônoma</h3>
+              <p>Implantação e suporte de soluções que reduzem custos operacionais e aumentam o controle de acesso.</p>
+            </div>
+          </article>
+          <article class="cel cel--manut cel--foto">
+            <img src="assets/img/manutencao.webp" width="1200" height="1800" alt="" loading="lazy">
+            <div class="cel__txt">
+              <svg class="ico ico--cel" aria-hidden="true"><use href="#i-manut"/></svg>
+              <h3>Manutenção em segurança eletrônica condominial</h3>
+              <p>Atendimento preventivo e corretivo para garantir o pleno funcionamento dos sistemas.</p>
+            </div>
+          </article>
+          <article class="cel cel--foto">
+            <img src="assets/img/controle-acesso.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="cel__txt">
+              <svg class="ico ico--cel" aria-hidden="true"><use href="#i-acesso"/></svg>
+              <h3>Controle de acesso</h3>
+              <p>Instalação e configuração de sistemas para gestão segura de entrada e saída de pessoas e veículos.</p>
+            </div>
+          </article>
+          <article class="cel cel--branco">
+            <div class="cel__txt">
+              <svg class="ico ico--cel" aria-hidden="true"><use href="#i-alarme"/></svg>
+              <h3>Sistemas de alarme</h3>
+              <p>Instalação e manutenção de alarmes para proteção perimetral e interna, com foco em resposta rápida e confiabilidade.</p>
+            </div>
+          </article>
+          <article class="cel cel--marinho">
+            <div class="cel__txt">
+              <svg class="ico ico--cel" aria-hidden="true"><use href="#i-moderniza"/></svg>
+              <h3>Atualização e modernização de sistemas</h3>
+              <p>Substituição de equipamentos antigos por soluções mais eficientes e confiáveis.</p>
+            </div>
+          </article>
+          <article class="cel cel--foto">
+            <img src="assets/img/diagnostico.webp" width="1200" height="800" alt="" loading="lazy">
+            <div class="cel__txt">
+              <svg class="ico ico--cel" aria-hidden="true"><use href="#i-diag"/></svg>
+              <h3>Diagnóstico técnico e melhorias</h3>
+              <p>Análise de sistemas existentes com foco em correção de falhas e aumento de desempenho.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  function closeMenu() {
-    navMenu.classList.remove('open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-    navMenu.setAttribute('aria-hidden', 'true');
-  }
+    <!-- CONDOMÍNIOS: capítulo azul -->
+    <section class="condo" id="condominios" aria-labelledby="h-condo">
+      <div class="wrap condo__grid">
+        <div class="condo__texto">
+          <h2 id="h-condo">Manutenção condominial e portaria autônoma</h2>
+          <p class="condo__lead">É onde a Alerta atua com mais força: segurança eletrônica do condomínio funcionando no dia a dia, com eficiência operacional e redução de custos.</p>
+          <ul class="condo__lista">
+            <li>Manutenção preventiva e corretiva dos sistemas do condomínio</li>
+            <li>Implantação e suporte de portaria autônoma</li>
+            <li>Soluções práticas, pensadas para durar</li>
+          </ul>
+          <a class="btn btn--white btn--lg" href="https://wa.me/5548984527024?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20sobre%20seguran%C3%A7a%20eletr%C3%B4nica%20para%20condom%C3%ADnio." target="_blank" rel="noopener"><!-- TODO confirmar WA -->
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
+          </a>
+        </div>
+        <figure class="condo__foto revela">
+          <img src="assets/img/condominio.webp" width="1800" height="2400" alt="Prédio residencial com sacadas ao entardecer" loading="lazy">
+        </figure>
+      </div>
+    </section>
 
-  document.addEventListener('click', e => {
-    if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) closeMenu();
-  });
+    <!-- TRAJETÓRIA: cabo com caixas de passagem -->
+    <section class="traj" id="trajetoria" aria-labelledby="h-traj">
+      <div class="bg-fixo bg-fixo--traj" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="sec-cab">
+          <h2 id="h-traj">Da distribuição à instalação com padrão</h2>
+          <p>A Alerta Sistemas de Segurança nasceu da experiência acumulada ao longo dos anos no setor de segurança eletrônica.</p>
+        </header>
+      </div>
+      <div class="traj__trilho" data-traj data-draw>
+        <svg class="traj__cabo" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="feixe__cabo feixe__cabo--r" d="M0 6 H1000" pathLength="1"/>
+          <path class="feixe__cabo feixe__cabo--b" d="M0 12 H1000" pathLength="1"/>
+          <path class="feixe__cabo feixe__cabo--n" d="M0 18 H1000" pathLength="1"/>
+        </svg>
+        <div class="traj__pulso" aria-hidden="true"><span></span></div>
+        <ol class="traj__lista">
+          <li class="parada">
+            <span class="caixa" aria-hidden="true"></span>
+            <h3>Distribuição e monitoramento</h3>
+            <p>A atuação prévia nessas áreas deu uma visão ampla do mercado e mostrou, na prática, um problema recorrente: a baixa qualidade nas instalações e a falta de padrão técnico.</p>
+          </li>
+          <li class="parada">
+            <span class="caixa" aria-hidden="true"></span>
+            <h3>Internet via satélite</h3>
+            <p>A passagem pela instalação de internet via satélite ampliou o conhecimento em infraestrutura, cabeamento e soluções técnicas em campo.</p>
+          </li>
+          <li class="parada">
+            <span class="caixa" aria-hidden="true"></span>
+            <h3>Estruturação da Alerta</h3>
+            <p>Com essa trajetória, a empresa foi estruturada com um propósito claro: elevar o nível das instalações em segurança eletrônica.</p>
+          </li>
+          <li class="parada parada--hoje">
+            <span class="caixa" aria-hidden="true"></span>
+            <h3>Hoje</h3>
+            <p>Atuação forte em manutenção condominial, com foco em segurança eletrônica e portaria autônoma, cuidado nos detalhes e padrão elevado de execução.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-  const header = document.getElementById('header');
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 30);
-  }, { passive: true });
+    <!-- MISSÃO, VISÃO, VALORES -->
+    <section class="valores" id="valores" aria-labelledby="h-valores">
+      <div class="bg-fixo bg-fixo--valores" aria-hidden="true"></div>
+      <div class="wrap valores__grid">
+        <div class="valores__mv">
+          <h2 id="h-valores">O que guia cada instalação</h2>
+          <div class="mv">
+            <h3>Missão</h3>
+            <p>Oferecer soluções em segurança eletrônica com alto padrão de qualidade, unindo técnica, organização e atenção aos detalhes, garantindo sistemas confiáveis, eficientes e duradouros para residências e condomínios.</p>
+          </div>
+          <div class="mv">
+            <h3>Visão</h3>
+            <p>Ser reconhecida como referência em soluções de segurança eletrônica e portaria autônoma, destacando-se pela excelência nas instalações, pela confiabilidade dos sistemas e pela busca constante por soluções práticas e inovadoras.</p>
+          </div>
+        </div>
+        <div class="fatias">
+          <h3 class="fatias__tit">Valores</h3>
+          <details class="fatia" name="valores" open>
+            <summary><span>Excelência técnica</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="fatia__corpo"><p>Compromisso com instalações bem executadas e de alto padrão.</p></div>
+          </details>
+          <details class="fatia" name="valores">
+            <summary><span>Cuidado com os detalhes</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="fatia__corpo"><p>Cada projeto é tratado com atenção minuciosa, priorizando estética, funcionalidade e durabilidade.</p></div>
+          </details>
+          <details class="fatia" name="valores">
+            <summary><span>Confiabilidade</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="fatia__corpo"><p>Entregar soluções que funcionam de verdade, com estabilidade e segurança no dia a dia.</p></div>
+          </details>
+          <details class="fatia" name="valores">
+            <summary><span>Inovação com propósito</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="fatia__corpo"><p>Buscar tecnologias e métodos que realmente tragam ganho de eficiência, redução de custos e simplicidade.</p></div>
+          </details>
+          <details class="fatia" name="valores">
+            <summary><span>Comprometimento com o cliente</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="fatia__corpo"><p>Atender com responsabilidade, clareza e foco na melhor solução para cada necessidade.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
 
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        revealObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.10 });
+    <!-- FAQ: perguntas em cascata (details exclusivos, abrem com altura animada) -->
+    <section class="faq" id="duvidas" aria-labelledby="h-faq">
+      <div class="wrap faq__grid">
+        <div class="faq__intro">
+          <h2 id="h-faq">Perguntas frequentes</h2>
+          <p>Respostas rápidas sobre os serviços da Alerta Segurança. Não encontrou o que procurava? A conversa continua pelo WhatsApp.</p>
+          <a class="btn btn--white btn--lg" href="https://wa.me/5548984527024?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20os%20servi%C3%A7os%20da%20Alerta%20Seguran%C3%A7a." target="_blank" rel="noopener"><!-- TODO confirmar WA -->
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Tirar uma dúvida
+          </a>
+        </div>
+        <div class="faq__lista">
+          <details class="faq__item" name="faq" open>
+            <summary><span class="faq__num" aria-hidden="true">01</span><span class="faq__q">Quais serviços a Alerta Segurança oferece?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>Instalação de sistemas de CFTV, manutenção em segurança eletrônica condominial, portaria autônoma, controle de acesso, sistemas de alarme, atualização e modernização de sistemas, e diagnóstico técnico e melhorias.</p></div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span class="faq__num" aria-hidden="true">02</span><span class="faq__q">A Alerta atende condomínios e residências?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>Sim. As soluções são pensadas para residências e condomínios, e a atuação mais forte da empresa hoje é na manutenção condominial e na portaria autônoma.</p></div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span class="faq__num" aria-hidden="true">03</span><span class="faq__q">O que a portaria autônoma traz para o condomínio?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>A Alerta faz a implantação e o suporte de soluções de portaria autônoma, que reduzem custos operacionais e aumentam o controle de acesso.</p></div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span class="faq__num" aria-hidden="true">04</span><span class="faq__q">Vocês fazem manutenção em sistemas que já estão instalados?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>Sim. A manutenção em segurança eletrônica condominial inclui atendimento preventivo e corretivo para garantir o pleno funcionamento dos sistemas. Quando algo não vai bem, o diagnóstico técnico analisa o sistema existente com foco em corrigir falhas e aumentar o desempenho.</p></div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span class="faq__num" aria-hidden="true">05</span><span class="faq__q">Meu sistema está antigo. Dá para modernizar?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>Sim. O serviço de atualização e modernização substitui equipamentos antigos por soluções mais eficientes e confiáveis.</p></div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span class="faq__num" aria-hidden="true">06</span><span class="faq__q">O que diferencia a instalação da Alerta?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>O padrão técnico. A empresa foi estruturada para resolver um problema recorrente do setor, a baixa qualidade das instalações, entregando serviços bem executados, organizados e confiáveis, com foco em durabilidade e cuidado nos detalhes.</p></div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span class="faq__num" aria-hidden="true">07</span><span class="faq__q">Onde fica a Alerta e qual o horário de atendimento?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>Na Rua Pedro Fernandes, 472, Carianos, Florianópolis/SC. O atendimento é de segunda a sexta, das 8h às 18h.</p></div>
+          </details>
+          <details class="faq__item" name="faq">
+            <summary><span class="faq__num" aria-hidden="true">08</span><span class="faq__q">Como falo com a Alerta?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq__r"><p>Pelo <a href="https://wa.me/5548984527024" target="_blank" rel="noopener">WhatsApp</a><!-- TODO confirmar WA -->, pelo e-mail <a class="faq__email" href="mailto:alertasistemassegurancafloripa@gmail.com">alertasistemassegurancafloripa<wbr>@gmail.com</a> ou pelo Instagram <a href="https://www.instagram.com/alertasegurancafloripa/" target="_blank" rel="noopener">@alertasegurancafloripa</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
 
-  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObs.observe(el));
+    <!-- DEPOIMENTOS: 2 avaliações reais do Google (5 estrelas), transcritas sem emojis e sem datas -->
+    <section class="depo" id="depoimentos" aria-labelledby="h-depo">
+      <div class="bg-fixo bg-fixo--depo" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="sec-cab">
+          <h2 id="h-depo">O que dizem os clientes</h2>
+          <p>Avaliações publicadas no Google por quem já contratou a Alerta.</p>
+        </header>
+        <div class="depo__grid">
+          <figure class="depo__card depo__card--destaque">
+            <div class="depo__topo">
+              <svg class="depo__aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+              <p class="depo__nota"><span class="depo__estrelas"><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg></span><span class="sr">Nota 5 de 5</span></p>
+            </div>
+            <blockquote class="depo__texto"><p>Empresa Top! Qualidade no atendimento, nos produtos e na manutenção. Solicitei a manutenção no controle de acesso aqui no apartamento. Total profissionalismo. Parabéns aos Técnicos Jandri e Jeferson</p></blockquote>
+            <figcaption class="depo__autor">
+              <span class="depo__avatar" aria-hidden="true">WS</span>
+              <div class="depo__quem"><h3 class="depo__nome"><cite>Willian Souza</cite></h3><span class="depo__fonte">Avaliação no Google</span></div>
+            </figcaption>
+          </figure>
+          <figure class="depo__card depo__card--curto">
+            <div class="depo__topo">
+              <svg class="depo__aspas" aria-hidden="true"><use href="#i-aspas"/></svg>
+              <p class="depo__nota"><span class="depo__estrelas"><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg><svg class="depo__estrela" aria-hidden="true"><use href="#i-star"/></svg></span><span class="sr">Nota 5 de 5</span></p>
+            </div>
+            <blockquote class="depo__texto"><p>Ótimo serviço, todos muito atenciosos. Obrigada!</p></blockquote>
+            <figcaption class="depo__autor">
+              <span class="depo__avatar" aria-hidden="true">DA</span>
+              <div class="depo__quem"><h3 class="depo__nome"><cite>Dejanira Alves</cite></h3><span class="depo__fonte">Avaliação no Google</span></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-  document.querySelectorAll('.servicos-grid .reveal').forEach((el, i) => {
-    el.style.transitionDelay = (i % 3 * 0.13) + 's';
-  });
+    <!-- FECHAMENTO + CONTATO -->
+    <section class="contato" id="contato" aria-labelledby="h-contato">
+      <div class="faixa">
+        <svg class="faixa__cabo" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-draw>
+          <path class="feixe__cabo feixe__cabo--w" d="M0 6 H1000" pathLength="1"/>
+          <path class="feixe__cabo feixe__cabo--b" d="M0 12 H1000" pathLength="1"/>
+          <path class="feixe__cabo feixe__cabo--n" d="M0 18 H1000" pathLength="1"/>
+        </svg>
+        <div class="wrap faixa__in">
+          <div>
+            <h2 id="h-contato">Fale com a Alerta Segurança</h2>
+            <p>Conte o que o seu condomínio ou a sua casa precisa. A conversa começa pelo WhatsApp.</p>
+          </div>
+          <a class="btn btn--white btn--xl" href="https://wa.me/5548984527024?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Alerta%20Seguran%C3%A7a." target="_blank" rel="noopener"><!-- TODO confirmar WA -->
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="contato__fundo">
+        <div class="bg-fixo bg-fixo--contato" aria-hidden="true"></div>
+      <div class="wrap">
+        <ul class="canais">
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+            <div><span class="canais__rot">E-mail</span>
+            <a class="canais__val canais__email" href="mailto:alertasistemassegurancafloripa@gmail.com">alertasistemassegurancafloripa<wbr>@gmail.com</a></div>
+          </li>
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
+            <div><span class="canais__rot">Endereço</span>
+            <address class="canais__val">Rua Pedro Fernandes, 472, Carianos<br>Florianópolis/SC, <span class="nw">88047-624</span></address></div>
+          </li>
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>
+            <div><span class="canais__rot">Horário</span>
+            <span class="canais__val">Segunda a sexta, das 8h às 18h</span></div>
+          </li>
+          <li>
+            <svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg>
+            <div><span class="canais__rot">Instagram</span>
+            <a class="canais__val" href="https://www.instagram.com/alertasegurancafloripa/" target="_blank" rel="noopener">@alertasegurancafloripa</a></div>
+          </li>
+        </ul>
+      </div>
+      </div>
+    </section>
+  </main>
 
-  document.querySelectorAll('.sobre-items .reveal').forEach((el, i) => {
-    el.style.transitionDelay = (i * 0.12) + 's';
-  });
+  <footer class="rodape">
+    <div class="wrap rodape__in">
+      <img class="rodape__logo" src="assets/logo.webp" alt="Alerta Sistema de segurança" width="567" height="250" loading="lazy">
+      <nav class="rodape__nav" aria-label="Rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#condominios">Condomínios</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#valores">Valores</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p class="rodape__legal">Alerta Sistemas de Segurança <span class="nw">CNPJ 19.595.828/0001-68</span><br>Rua Pedro Fernandes, 472, Carianos, Florianópolis/SC</p>
+    </div>
+    <div class="rodape__selo">
+      <!-- Rodapé MonteSite - Atualização Automática -->
+      <div id="montesite-footer-badge"></div>
+      <script src="https://api.montesite.com.br/functions/v1/get-footer-iframe"></script>
+    </div>
+  </footer>
 
-  document.querySelectorAll('.depoimentos-grid .reveal').forEach((el, i) => {
-    el.style.transitionDelay = (i * 0.15) + 's';
-  });
-</script>
+  <a class="wa-flut" href="https://wa.me/5548984527024" target="_blank" rel="noopener" aria-label="Chamar a Alerta Segurança no WhatsApp"><!-- TODO confirmar WA -->
+    <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
 
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>
